@@ -1,61 +1,110 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Contact via WhatsApp</title>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form</title>
     <style>
-        * { box-sizing: border-box; font-family: Arial; }
-        body { max-width: 500px; margin: 20px auto; padding: 20px; }
-        .input-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; }
-        input, textarea, select { 
-            width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; 
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
         }
-        button { 
-            background: #25D366; color: white; padding: 15px 30px; 
-            border: none; border-radius: 5px; cursor: pointer; width: 100%; 
-            font-size: 16px; 
+        .form-group {
+            margin-bottom: 15px;
         }
-        .container { border: 2px solid #25D366; padding: 20px; border-radius: 10px; }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #25D366;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #128C7E;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h2>📱 Contact Us via WhatsApp</h2>
-        <form onsubmit="sendToWhatsApp(event)">
-            <div class="input-group">
-                <label>Your Name:</label>
-                <input type="text" id="name" required>
-            </div>
-            <div class="input-group">
-                <label>Phone Number:</label>
-                <input type="tel" id="phone" required>
-            </div>
-            <div class="input-group">
-                <label>Message:</label>
-                <textarea id="message" rows="4" required placeholder="How can we help you?"></textarea>
-            </div>
-            <button type="submit">💬 Send via WhatsApp</button>
-        </form>
-    </div>
+    <h2>Contact Us via WhatsApp</h2>
+    <form id="whatsappForm">
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email">
+        </div>
+        
+        <div class="form-group">
+            <label for="service">Service Interested In:</label>
+            <select id="service" name="service">
+                <option value="">Select a service</option>
+                <option value="consultation">Consultation</option>
+                <option value="sales">Sales</option>
+                <option value="support">Support</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+        </div>
+        
+        <button type="submit">Send via WhatsApp</button>
+    </form>
 
     <script>
-        function sendToWhatsApp(event) {
-            event.preventDefault();
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
             
-            // REPLACE THIS NUMBER WITH YOUR WHATSAPP BUSINESS NUMBER
-            const yourNumber = "231886712230"; // Example: 231886712230 (no + sign)
-            
+            // Get form values
             const name = document.getElementById('name').value;
             const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const service = document.getElementById('service').value;
             const message = document.getElementById('message').value;
             
-            const fullMessage = `New Customer Inquiry:%0A%0AName: ${name}%0APhone: ${phone}%0AMessage: ${message}`;
+            // Replace with your WhatsApp Business number (include country code, remove any spaces or special characters)
+            const whatsappNumber = "231886712230"; // Example: 1234567890
             
-            const whatsappURL = `https://wa.me/${yourNumber}?text=${fullMessage}`;
+            // Create the message
+            let whatsappMessage = `New Contact Form Submission:%0A%0A`;
+            whatsappMessage += `Name: ${name}%0A`;
+            whatsappMessage += `Phone: ${phone}%0A`;
+            whatsappMessage += `Email: ${email}%0A`;
+            whatsappMessage += `Service: ${service}%0A`;
+            whatsappMessage += `Message: ${message}`;
             
+            // Create WhatsApp URL
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+            
+            // Open WhatsApp
             window.open(whatsappURL, '_blank');
-        }
+        });
     </script>
 </body>
 </html>
