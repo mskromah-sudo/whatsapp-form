@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact via WhatsApp</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { box-sizing: border-box; font-family: Arial; }
+        body { max-width: 500px; margin: 20px auto; padding: 20px; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, textarea, select { 
+            width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; 
+        }
+        button { 
+            background: #25D366; color: white; padding: 15px 30px; 
+            border: none; border-radius: 5px; cursor: pointer; width: 100%; 
+            font-size: 16px; 
+        }
+        .container { border: 2px solid #25D366; padding: 20px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📱 Contact Us via WhatsApp</h2>
+        <form onsubmit="sendToWhatsApp(event)">
+            <div class="input-group">
+                <label>Your Name:</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="input-group">
+                <label>Phone Number:</label>
+                <input type="tel" id="phone" required>
+            </div>
+            <div class="input-group">
+                <label>Message:</label>
+                <textarea id="message" rows="4" required placeholder="How can we help you?"></textarea>
+            </div>
+            <button type="submit">💬 Send via WhatsApp</button>
+        </form>
+    </div>
+
+    <script>
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            
+            // REPLACE THIS NUMBER WITH YOUR WHATSAPP BUSINESS NUMBER
+            const yourNumber = "231886712230"; // Example: 231886712230 (no + sign)
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+            
+            const fullMessage = `New Customer Inquiry:%0A%0AName: ${name}%0APhone: ${phone}%0AMessage: ${message}`;
+            
+            const whatsappURL = `https://wa.me/${yourNumber}?text=${fullMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+</body>
+</html>
